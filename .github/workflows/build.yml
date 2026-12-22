@@ -22,7 +22,8 @@ jobs:
         run: cmake -S . -B build
 
       - name: Compile project
-        
+        run: cmake --build build --config Release
+
       - name: Test cargo generator
         run: |
           output=$(printf '10\n' | ./build/train_check)
@@ -31,6 +32,3 @@ jobs:
           count=$(echo "$output" | grep -c "Actual cargo:")
           test "$count" -eq 10
           echo "PASS: All 10 containers inspected!"
-          
-        run: cmake --build build --config Release
-        
